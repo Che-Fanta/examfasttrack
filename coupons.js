@@ -4,13 +4,42 @@
    maxClicks (free only) = after this many clicks (all visitors together) the free coupon disappears.
    Clicks are counted in Firestore (project "Diverse", ID bier-pong-challenge, collection coupon_clicks). */
 var EFT_COUPONS = [
+  // Free coupons: Udemy codes valid until Dec 15 (created Dec 11); 3 new ones unlocked per day, unused ones stay until Dec 15.
   {type: "free", course: "Azure Data Fundamentals (DP-900)", slug: "azure-data-fundamentals-dp-900-exams-fast-track-2026", ref: "50916D91FB9BAC5AFF8D", code: "BAB76FA330B77F5CFCBC", start: "2026-12-11", end: "2026-12-15", maxClicks: 3},
-  {type: "sale", course: "Azure Data Fundamentals (DP-900)", slug: "azure-data-fundamentals-dp-900-exams-fast-track-2026", ref: "50916D91FB9BAC5AFF8D", code: "C30E615945C926BD03B9", price: "$12.99", start: "2026-12-11", end: "2027-01-09"}
+  {type: "free", course: "Databricks Generative AI Engineer Associate", slug: "databricks-genai-engineer-associate-exams-fast-track-2026", ref: "408ABC7B42F54B26AF50", code: "FA53F00BBEFF1C3108AF", start: "2026-12-11", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Claude Certified Architect Professional (CCAR-P)", slug: "claude-certified-architect-cca-p-exams-fast-track-2026", ref: "B3D290092BEDBFD76767", code: "E4988023CF806E49E3C2", start: "2026-12-11", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Claude Certified Developer (CCDV-F)", slug: "claude-certified-developer-ccdv-f-exams-fast-track-2026", ref: "652AE6F229F0620DD7C9", code: "532FFEE840F30543BF5A", start: "2026-12-12", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Claude Certified Architect Foundations (CCA-F)", slug: "claude-certified-architect-foundations-exams-fast-track", ref: "66EF7DA8DF51D6FBEEFE", code: "C58914BE140705560022", start: "2026-12-12", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Databricks Data Analyst Associate", slug: "databricks-data-analyst-associate-exams-fast-track-2026", ref: "8A4DE03472EAE8F4C6F8", code: "D9DAE2D913C97101E8D7", start: "2026-12-12", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "AWS Solutions Architect Associate (SAA-C03)", slug: "aws-solutions-architect-associate-practice-exams-2026-b", ref: "D81E6CBB2F68E73C5DAE", code: "802FBEBC077E1833C9D9", start: "2026-12-13", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Databricks Data Engineer Associate", slug: "databricks-data-engineer-associate-exams-fast-track-2026", ref: "79295A7562660F2928FA", code: "684CB83969F454CB0014", start: "2026-12-13", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "AWS AI Practitioner (AIF-C01)", slug: "aws-aif-c01-practice-exams-fast-track-2026", ref: "AB8A74A692FFCB6589DF", code: "2559348D0A7E8C90BE81", start: "2026-12-13", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Professional Scrum Master II (PSM II)", slug: "psm-ii-practice-exams-fast-track-to-psm-2", ref: "59B275819F68006E8840", code: "EEA100AB3BE0CE4A10B5", start: "2026-12-14", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Professional Scrum Master I (PSM I)", slug: "psm-i-practice-exams-fast-track-to-psm-1", ref: "9FC3D477BAE15D57006E", code: "EDB6EF07DC413033B60B", start: "2026-12-14", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Professional Agile Leadership (PAL I)", slug: "pal-i-practice-exams-fast-track-to-pal-i", ref: "A3199CBDB3B666BFF0C3", code: "5C259800D735B3AAE9B3", start: "2026-12-14", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Professional Scrum Product Owner II (PSPO II)", slug: "pspo-ii-practice-exams-fast-track-to-success-pspo-2", ref: "0EFBD74E3045F72FED46", code: "A4CCC7A66F6CCFE21604", start: "2026-12-15", end: "2026-12-15", maxClicks: 3},
+  {type: "free", course: "Professional Scrum Product Owner I (PSPO I)", slug: "pspo-i-practice-exams-fast-track-to-success-pspo-1", ref: "CCDE4D8E151528A2276D", code: "239C7621C2FF8B67C6C2", start: "2026-12-15", end: "2026-12-15", maxClicks: 3},
+  // Sale coupons ($12.99), valid 31 days from Dec 11.
+  {type: "sale", course: "Azure Data Fundamentals (DP-900)", short: "DP-900", slug: "azure-data-fundamentals-dp-900-exams-fast-track-2026", ref: "50916D91FB9BAC5AFF8D", code: "C30E615945C926BD03B9", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Databricks Generative AI Engineer Associate", short: "Databricks GenAI", slug: "databricks-genai-engineer-associate-exams-fast-track-2026", ref: "408ABC7B42F54B26AF50", code: "BD9F962DDA791D151750", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Claude Certified Architect Professional (CCAR-P)", short: "Claude CCAR-P", slug: "claude-certified-architect-cca-p-exams-fast-track-2026", ref: "B3D290092BEDBFD76767", code: "54F48B84D0F671BCB565", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Claude Certified Developer (CCDV-F)", short: "Claude CCDV-F", slug: "claude-certified-developer-ccdv-f-exams-fast-track-2026", ref: "652AE6F229F0620DD7C9", code: "9B434A1F2BF134FCCB6F", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Claude Certified Architect Foundations (CCA-F)", short: "Claude CCA-F", slug: "claude-certified-architect-foundations-exams-fast-track", ref: "66EF7DA8DF51D6FBEEFE", code: "B06BF28ECB09C85FD15D", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Databricks Data Analyst Associate", short: "Databricks DAA", slug: "databricks-data-analyst-associate-exams-fast-track-2026", ref: "8A4DE03472EAE8F4C6F8", code: "61DD714BDCE9313FDC14", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "AWS Solutions Architect Associate (SAA-C03)", short: "AWS SAA-C03", slug: "aws-solutions-architect-associate-practice-exams-2026-b", ref: "D81E6CBB2F68E73C5DAE", code: "EC9EEB6DD1FFA7FA02E1", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Databricks Data Engineer Associate", short: "Databricks DEA", slug: "databricks-data-engineer-associate-exams-fast-track-2026", ref: "79295A7562660F2928FA", code: "FA6925F424628137BC86", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "AWS AI Practitioner (AIF-C01)", short: "AWS AIF-C01", slug: "aws-aif-c01-practice-exams-fast-track-2026", ref: "AB8A74A692FFCB6589DF", code: "7663465B993DF766389E", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Professional Scrum Master II (PSM II)", short: "PSM II", slug: "psm-ii-practice-exams-fast-track-to-psm-2", ref: "59B275819F68006E8840", code: "8C478A5C47D959F1F2EA", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Professional Scrum Master I (PSM I)", short: "PSM I", slug: "psm-i-practice-exams-fast-track-to-psm-1", ref: "9FC3D477BAE15D57006E", code: "94CFC760E67B27D44793", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Professional Agile Leadership (PAL I)", short: "PAL I", slug: "pal-i-practice-exams-fast-track-to-pal-i", ref: "A3199CBDB3B666BFF0C3", code: "205FD552631B480843A7", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Professional Scrum Product Owner II (PSPO II)", short: "PSPO II", slug: "pspo-ii-practice-exams-fast-track-to-success-pspo-2", ref: "0EFBD74E3045F72FED46", code: "9AE6BF25CA505AA1BEE1", price: "$12.99", start: "2026-12-11", end: "2027-01-09"},
+  {type: "sale", course: "Professional Scrum Product Owner I (PSPO I)", short: "PSPO I", slug: "pspo-i-practice-exams-fast-track-to-success-pspo-1", ref: "CCDE4D8E151528A2276D", code: "146A2CDA49FC37F1C8DC", price: "$12.99", start: "2026-12-11", end: "2027-01-09"}
 ];
 
 (function () {
   var DB = "https://firestore.googleapis.com/v1/projects/bier-pong-challenge/databases/(default)/documents";
   var clicks = {}; // code -> clicks so far
+  var MAX_FREE = 3; // free coupons shown at the same time
 
   function today() {
     var d = new Date();
@@ -66,7 +95,10 @@ var EFT_COUPONS = [
       ".free-today .ft-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px}" +
       ".free-today .ft-meta{font-size:15px;color:var(--ink-soft)}" +
       ".free-today .ft-note{font-size:15px;margin:0 0 10px;color:var(--ink-soft)}" +
-      ".free-today .btn{margin:0}";
+      ".free-today .btn{margin:0}" +
+      ".free-today .ft-sale{display:flex;flex-wrap:wrap;gap:8px}" +
+      ".free-today .ft-sale a{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;text-decoration:none;padding:7px 13px;border:1px solid var(--gold);border-radius:20px;background:var(--paper);color:var(--ink)}" +
+      ".free-today .ft-sale a:hover{background:var(--gold);color:#fff}";
     document.head.appendChild(st);
   }
 
@@ -87,14 +119,26 @@ var EFT_COUPONS = [
   var boxes, active, note = "";
 
   function draw() {
-    var free = active.filter(function (c) { return c.type !== "sale" && left(c) > 0; });
+    // at most MAX_FREE free coupons at once: newest first, older ones move up when newer ones are used up
+    var free = active.filter(function (c) { return c.type !== "sale" && left(c) > 0; })
+      .sort(function (a, b) { return a.start < b.start ? 1 : a.start > b.start ? -1 : 0; })
+      .slice(0, MAX_FREE);
     var sale = active.filter(function (c) { return c.type === "sale"; });
     var html = "";
     if (free.length || sale.length || note) {
       html = '<div class="free-today-in">';
       if (note) html += '<p class="ft-note">' + esc(note) + "</p>";
       if (free.length) html += '<p class="ft-head"><span class="ft-badge">Free</span>Full practice exam course free on Udemy today</p>' + free.map(item).join("");
-      if (sale.length) html += '<p class="ft-head"' + (free.length ? ' style="margin-top:18px"' : "") + '><span class="ft-badge">Sale</span>Practice exam courses at the lowest price</p>' + sale.map(item).join("");
+      if (sale.length) {
+        var prices = sale.map(function (c) { return c.price; }).filter(function (p, i, a) { return a.indexOf(p) === i; });
+        html += '<p class="ft-head"' + (free.length ? ' style="margin-top:18px"' : "") + '><span class="ft-badge">Sale</span>' +
+          (prices.length === 1 ? "All practice exam courses for only " + esc(prices[0]) : "Practice exam courses at the lowest price") + "</p>" +
+          '<p class="ft-meta" style="margin:0 0 10px">Valid until ' + esc(fmt(sale[0].end)) + "</p>" +
+          '<div class="ft-sale">' + sale.map(function (c) {
+            return '<a href="' + esc(url(c)) + '" target="_blank" rel="noopener" title="' + esc(c.course) + '">' + esc(c.short || c.course) +
+              (prices.length > 1 ? " · " + esc(c.price) : "") + "</a>";
+          }).join("") + "</div>";
+      }
       html += "</div>";
     }
     for (var i = 0; i < boxes.length; i++) {
