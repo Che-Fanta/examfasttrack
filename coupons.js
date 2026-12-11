@@ -172,12 +172,33 @@ var EFT_COUPONS = [
     });
   }
 
+  // All Udemy course links on the page (outside the box) get the active sale coupon; buttons also show the price.
+  function promoteSales() {
+    var links = document.querySelectorAll('a[href*="udemy.com/course/"]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.closest && a.closest("[data-free-today]")) continue;
+      var m = a.getAttribute("href").match(/udemy\.com\/course\/([^\/?#]+)/);
+      if (!m) continue;
+      var c = active.filter(function (x) { return x.type === "sale" && x.slug === m[1]; })[0];
+      if (!c) continue;
+      a.setAttribute("href", url(c));
+      if (/(^|\s)btn(\s|$)/.test(a.className) && a.getAttribute("data-ft-sale") !== "1") {
+        a.setAttribute("data-ft-sale", "1");
+        var txt = a.textContent.replace(/\s*→\s*$/, "");
+        a.textContent = txt + " · now only " + c.price + " →";
+        a.title = "Sale price with coupon, valid until " + fmt(c.end);
+      }
+    }
+  }
+
   function render() {
-    boxes = document.querySelectorAll("[data-free-today]");
-    if (!boxes.length) return;
     var t = today();
     active = EFT_COUPONS.filter(function (c) { return c.start <= t && t <= c.end; });
     if (!active.length) return;
+    promoteSales();
+    boxes = document.querySelectorAll("[data-free-today]");
+    if (!boxes.length) return;
     css();
     var limited = active.filter(function (c) { return c.maxClicks; });
     Promise.all(limited.map(function (c) {
