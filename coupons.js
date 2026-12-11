@@ -105,7 +105,7 @@ var EFT_COUPONS = [
   function item(c) {
     var meta, label;
     if (c.type === "sale") {
-      meta = "Only " + c.price + " with this coupon · valid until " + fmt(c.end);
+      meta = "Only " + c.price + " until " + fmt(c.end) + ", then full price";
       label = "Get it for " + c.price + " →";
     } else {
       var n = left(c);
@@ -133,7 +133,7 @@ var EFT_COUPONS = [
         var prices = sale.map(function (c) { return c.price; }).filter(function (p, i, a) { return a.indexOf(p) === i; });
         html += '<p class="ft-head"' + (free.length ? ' style="margin-top:18px"' : "") + '><span class="ft-badge">Sale</span>' +
           (prices.length === 1 ? "All practice exam courses for only " + esc(prices[0]) : "Practice exam courses at the lowest price") + "</p>" +
-          '<p class="ft-meta" style="margin:0 0 10px">Valid until ' + esc(fmt(sale[0].end)) + "</p>" +
+          '<p class="ft-meta" style="margin:0 0 10px">Sale ends ' + esc(fmt(sale[0].end)) + " — then back to full price</p>" +
           '<div class="ft-sale">' + sale.map(function (c) {
             return '<a href="' + esc(url(c)) + '" target="_blank" rel="noopener" title="' + esc(c.course) + '">' + esc(c.short || c.course) +
               (prices.length > 1 ? " · " + esc(c.price) : "") + "</a>";
@@ -186,8 +186,8 @@ var EFT_COUPONS = [
       if (/(^|\s)btn(\s|$)/.test(a.className) && a.getAttribute("data-ft-sale") !== "1") {
         a.setAttribute("data-ft-sale", "1");
         var txt = a.textContent.replace(/\s*→\s*$/, "");
-        a.textContent = txt + " · now only " + c.price + " →";
-        a.title = "Sale price with coupon, valid until " + fmt(c.end);
+        a.textContent = txt + " · only " + c.price + " until " + fmt(c.end) + " →";
+        a.title = "Sale price with coupon until " + fmt(c.end) + ", then full price";
       }
     }
   }
