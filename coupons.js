@@ -1,8 +1,9 @@
-/* ExamFastTrack — "Free today" Udemy coupons.
-   Add one line per coupon. start/end = dates (YYYY-MM-DD, inclusive) the coupon is shown.
+/* ExamFastTrack — "Free today" Udemy coupons + sale prices.
+   Add one line per coupon. type "free" = free coupon, type "sale" = discounted price (price shown). start/end = dates (YYYY-MM-DD, inclusive) the coupon is shown.
    Expired or future coupons are hidden automatically; with none active the box disappears. */
 var EFT_COUPONS = [
-  {course: "Azure Data Fundamentals (DP-900)", slug: "azure-data-fundamentals-dp-900-exams-fast-track-2026", ref: "50916D91FB9BAC5AFF8D", code: "BAB76FA330B77F5CFCBC", start: "2026-12-11", end: "2026-12-15", seats: 10}
+  {type: "free", course: "Azure Data Fundamentals (DP-900)", slug: "azure-data-fundamentals-dp-900-exams-fast-track-2026", ref: "50916D91FB9BAC5AFF8D", code: "BAB76FA330B77F5CFCBC", start: "2026-12-11", end: "2026-12-15", seats: 10},
+  {type: "sale", course: "Azure Data Fundamentals (DP-900)", slug: "azure-data-fundamentals-dp-900-exams-fast-track-2026", ref: "50916D91FB9BAC5AFF8D", code: "C30E615945C926BD03B9", price: "$12.99", start: "2026-12-11", end: "2027-01-09"}
 ];
 
 (function () {
@@ -32,20 +33,27 @@ var EFT_COUPONS = [
         ".free-today .ft-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px}" +
         ".free-today .ft-badge{background:var(--gold);color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:20px}" +
         ".free-today .ft-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}" +
-        ".free-today .ft-item:first-of-type{border-top:0}" +
+        ".free-today .ft-head+.ft-item{border-top:0}" +
         ".free-today .ft-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px}" +
         ".free-today .ft-meta{font-size:15px;color:var(--ink-soft)}" +
         ".free-today .btn{margin:0}";
       document.head.appendChild(st);
     }
-    var html = '<div class="free-today-in"><p class="ft-head"><span class="ft-badge">Free</span>Full practice exam course free on Udemy today</p>';
-    active.forEach(function (c) {
+    function item(c) {
       var url = "https://www.udemy.com/course/" + encodeURIComponent(c.slug) + "/?couponCode=" + encodeURIComponent(c.code) +
         (c.ref ? "&referralCode=" + encodeURIComponent(c.ref) : "");
-      var meta = "Valid until " + fmt(c.end) + (c.seats ? " · only " + c.seats + " free seats, first come first served" : "");
-      html += '<div class="ft-item"><div><div class="ft-name">' + esc(c.course) + '</div><div class="ft-meta">' + esc(meta) +
-        '</div></div><a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">Get it free →</a></div>';
-    });
+      var meta = c.type === "sale"
+        ? "Only " + c.price + " with this coupon · valid until " + fmt(c.end)
+        : "Valid until " + fmt(c.end) + (c.seats ? " · only " + c.seats + " free seats, first come first served" : "");
+      var label = c.type === "sale" ? "Get it for " + c.price + " →" : "Get it free →";
+      return '<div class="ft-item"><div><div class="ft-name">' + esc(c.course) + '</div><div class="ft-meta">' + esc(meta) +
+        '</div></div><a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + '</a></div>';
+    }
+    var free = active.filter(function (c) { return c.type !== "sale"; });
+    var sale = active.filter(function (c) { return c.type === "sale"; });
+    var html = '<div class="free-today-in">';
+    if (free.length) html += '<p class="ft-head"><span class="ft-badge">Free</span>Full practice exam course free on Udemy today</p>' + free.map(item).join("");
+    if (sale.length) html += '<p class="ft-head"' + (free.length ? ' style="margin-top:18px"' : '') + '><span class="ft-badge">Sale</span>Practice exam courses at the lowest price</p>' + sale.map(item).join("");
     html += "</div>";
     for (var i = 0; i < boxes.length; i++) {
       boxes[i].className += " free-today";
